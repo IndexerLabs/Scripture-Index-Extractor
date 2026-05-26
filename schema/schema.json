@@ -1,0 +1,38 @@
+{
+  "type": "ARRAY",
+  "description": "Scripture index rows extracted from one target page, grouped by active Bible book so the book name is not repeated for each reference.",
+  "items": {
+    "type": "OBJECT",
+    "properties": {
+      "book": {
+        "type": "STRING",
+        "description": "Bible book name for this reference, preserving the source heading spelling, for example Genesis, Psalms, 1 Samuel, or Revelation."
+      },
+      "references": {
+        "type": "ARRAY",
+        "description": "Scripture reference rows for this book in source order.",
+        "items": {
+          "type": "OBJECT",
+          "properties": {
+            "reference": {
+              "type": "STRING",
+              "description": "Scripture reference exactly as printed before the leaders, for example 1:27, 1:27–28, 119:20, 40, 22:17–24:22, or 3:5b–6."
+            },
+            "pages": {
+              "type": "STRING",
+              "description": "Book page references exactly as printed after the leaders, with wrapped continuation lines joined into one string."
+            }
+          },
+          "required": [
+            "reference",
+            "pages"
+          ]
+        }
+      }
+    },
+    "required": [
+      "book",
+      "references"
+    ]
+  }
+}
